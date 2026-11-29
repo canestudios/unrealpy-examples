@@ -15,7 +15,7 @@ Four Unreal scenes use Python packages during gameplay. Run them in the editor o
 | **pandas + matplotlib** | **NVIDIA Warp** |
 | ![Live playtest analytics](docs/images/live_analytics.gif) | ![GPU fluid](docs/images/fluid.gif) |
 
-[Watch the packaged examples](https://unrealpy.canestudios.xyz/docs/examples/packages/) or [play a full game written in Python](https://canestudios.github.io/unrealpy-freedoom/).
+[Watch the packaged examples](https://unrealpy.canestudios.xyz/docs/examples/packages/) or read [a full game written in Python](https://github.com/canestudios/unrealpy-freedoom).
 
 ## Requirements
 
@@ -26,7 +26,7 @@ Four Unreal scenes use Python packages during gameplay. Run them in the editor o
 ## Set up
 
 1. Open `UnrealPyExamples.uproject` with UnrealPy installed. First start needs internet to set up Python. Close the editor when setup finishes.
-2. In the project folder, install the dependency group for the scene you want. For the camera, run `uv sync --locked --group vision --group media`.
+2. In the project folder, install the dependency group for the scene you want. For the camera, run `uv sync --locked --group vision`.
 
    | Example | Group | Packages |
    |---|---|---|
@@ -35,9 +35,9 @@ Four Unreal scenes use Python packages during gameplay. Run them in the editor o
    | live_analytics | `analytics` | `pandas`, `matplotlib` |
    | fluid | `fluid` | `warp-lang` |
 
-If you change `pyproject.toml` or `uv.lock`, run the group sync again.
-
-For headless setup and packaging, [install the command from your copy of UnrealPy](https://unrealpy.canestudios.xyz/docs/reference/cli/#install-the-command). Run `unrealpy env` and `unrealpy stubs` in the project folder if you want to set it up without opening the editor.
+   A sync removes the scene groups it does not name, so name every scene you want to keep. If you change
+   `pyproject.toml` or `uv.lock`, run the group sync again.
+3. [Install the `unrealpy` command from your copy of UnrealPy](https://unrealpy.canestudios.xyz/docs/reference/cli/#install-the-command). The fluid scene and packaging use it. It can also do step 1 without opening the editor: run `unrealpy env` and `unrealpy stubs` in the project folder.
 
 The project's `Content/Python/unrealpy` folder holds the Python that UnrealPy runs and ships, including the
 `examples` package. Run `unrealpy env` to refresh an existing project environment so the command-line
@@ -82,7 +82,7 @@ and the same in a packaged Development build, after packaging with the example's
     unrealpy package --group vision
     uv run --no-sync python -m examples.security_camera.demo --packaged
 
-The recording scripts use the `media` group for title cards and download FFmpeg on demand. If the plugin is installed inside the project, they can also find its CLI there.
+The recording scripts draw their title cards with the `media` group, which is part of `dev` and so in every sync, and download FFmpeg on demand. If the plugin is installed inside the project, they can also find its CLI there.
 
 ## Tests
 
