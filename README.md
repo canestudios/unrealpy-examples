@@ -19,9 +19,9 @@ Four Unreal scenes use Python packages during gameplay. Run them in the editor o
 
 ## Requirements
 
-- Unreal Engine 5.8 on Windows or Linux x86-64, with mannequin template content. The fluid scene also needs an
+- Unreal Engine 5.9 on Windows or Linux x86-64, with mannequin template content. The fluid scene also needs an
   NVIDIA GPU.
-- [UnrealPy for UE 5.8](Plugins/README.md) and [uv](https://docs.astral.sh/uv/).
+- [UnrealPy for UE 5.9](Plugins/README.md) and [uv](https://docs.astral.sh/uv/).
 
 ## Set up
 
@@ -55,7 +55,7 @@ fill at their first run: Epic's mannequins, copied from the engine's own third-p
 
 ```powershell
 uv run --no-sync python -m examples.mannequins
-$editor = "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe"
+$editor = "C:\Program Files\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe"
 & $editor (Resolve-Path UnrealPyExamples.uproject).Path -game -windowed -UnrealPyRun=examples.security_camera.game:play -UnrealPyKeepAlive
 ```
 
